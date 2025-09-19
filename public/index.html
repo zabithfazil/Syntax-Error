@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scrabble Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="lobby" class="screen">
+        <h1>Scrabble Game</h1>
+        <div class="lobby-content">
+          <input
+            type="text"
+            id="playerName"
+            placeholder="Enter your name"
+            maxlength="20"
+          />
+          <div class="lobby-buttons">
+            <button id="joinGame">Play vs Human</button>
+            <button id="playWithBot">Play vs Bot</button>
+          </div>
+          <div id="waitingMessage" class="hidden">
+            Waiting for another player...
+          </div>
+        </div>
+      </div>
+
+      <div id="game" class="screen hidden">
+        <div class="game-header">
+          <div class="player-info">
+            <div class="player" id="player1">
+              <span class="player-name">Player 1</span>
+              <span class="player-score">0</span>
+              <div class="timer" id="timer1">10:00</div>
+            </div>
+            <div class="player" id="player2">
+              <span class="player-name">Player 2</span>
+              <span class="player-score">0</span>
+              <div class="timer" id="timer2">10:00</div>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button id="shuffleRack">Shuffle</button>
+            <button id="exchangeTiles">Exchange</button>
+            <button id="passTurn">Pass</button>
+          </div>
+        </div>
+
+        <div class="game-board">
+          <div id="board" class="board"></div>
+        </div>
+
+        <div class="tile-rack">
+          <div id="rack" class="rack"></div>
+        </div>
+
+        <div class="game-info">
+          <div id="currentWord" class="current-word"></div>
+          <div id="wordScore" class="word-score">Score: 0</div>
+          <div id="gameStatus" class="game-status">Your turn</div>
+        </div>
+      </div>
+
+      <div id="exchangeModal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Exchange Tiles</h3>
+          <p>Select tiles to exchange:</p>
+          <div id="exchangeRack" class="exchange-rack"></div>
+          <div class="modal-buttons">
+            <button id="confirmExchange">Exchange</button>
+            <button id="cancelExchange">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="passModal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Pass Turn</h3>
+          <p>Are you sure you want to pass your turn?</p>
+          <div class="modal-buttons">
+            <button id="confirmPass">Yes, Pass</button>
+            <button id="cancelPass">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorMessage" class="error-message hidden"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
